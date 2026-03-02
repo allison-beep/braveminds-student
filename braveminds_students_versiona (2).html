@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BraveMinds - For Students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --navy: #1B2A4A;
+    --navy-deep: #121D35;
+    --gold: #C4956A;
+    --gold-bright: #D4A87A;
+    --gold-pale: #E8CDB3;
+    --cream: #F5F0E8;
+    --cream-warm: #FAF7F2;
+    --white: #FFFFFF;
+    --charcoal: #2C2C2C;
+    --warm-gray: #8A8680;
+    --teal: #3D6B6B;
+    --coral: #D4826A;
+    --soft-blue: #A8C4D4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    color: var(--charcoal);
+    background: var(--cream-warm);
+    overflow-x: hidden;
+  }
+
+  /* ══════════════════════════════
+     MINI NAV
+     ══════════════════════════════ */
+  .top-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(27, 42, 74, 0.95); backdrop-filter: blur(12px);
+    padding: 14px 40px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .top-nav .logo {
+    font-family: 'Fraunces', serif; font-size: 18px; color: white; font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .top-nav .logo span { color: var(--gold); }
+  .top-nav .nav-links { display: flex; gap: 28px; align-items: center; }
+  .top-nav .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.03em; transition: color 0.2s;
+  }
+  .top-nav .nav-links a:hover { color: white; }
+  .top-nav .nav-links a.active { color: var(--gold); }
+  .cta-nav {
+    background: var(--gold); color: var(--navy) !important; padding: 8px 20px;
+    border-radius: 24px; font-weight: 700 !important; font-size: 12px !important;
+    letter-spacing: 0.05em !important; transition: transform 0.2s, background 0.2s;
+  }
+  .cta-nav:hover { transform: scale(1.05); background: var(--gold-bright); }
+
+  /* ══════════════════════════════
+     HERO
+     ══════════════════════════════ */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 120px 40px 80px; position: relative;
+    background: var(--navy-deep);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(196,149,106,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(61,107,107,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(196,149,106,0.06) 0%, transparent 50%);
+  }
+
+  /* Floating doodle elements */
+  .doodle {
+    position: absolute; opacity: 0.08; font-size: 80px;
+    animation: float 8s ease-in-out infinite;
+  }
+  .doodle:nth-child(1) { top: 15%; left: 8%; animation-delay: 0s; }
+  .doodle:nth-child(2) { top: 25%; right: 12%; animation-delay: -2s; font-size: 60px; }
+  .doodle:nth-child(3) { bottom: 20%; left: 15%; animation-delay: -4s; font-size: 50px; }
+  .doodle:nth-child(4) { bottom: 30%; right: 8%; animation-delay: -6s; font-size: 70px; }
+  .doodle:nth-child(5) { top: 50%; left: 50%; animation-delay: -3s; font-size: 40px; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(5deg); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+
+  .hero-eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.2em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif; font-size: clamp(42px, 6vw, 68px);
+    color: white; line-height: 1.1; font-weight: 800; margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold); font-weight: 600;
+    display: inline-block; position: relative;
+  }
+  .hero h1 em::after {
+    content: ''; position: absolute; bottom: 2px; left: 0; right: 0;
+    height: 3px; background: var(--gold); opacity: 0.4; border-radius: 2px;
+  }
+
+  .hero-sub {
+    font-size: 18px; color: rgba(255,255,255,0.65); line-height: 1.7;
+    max-width: 540px; margin: 0 auto 40px; font-weight: 300;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: var(--navy-deep);
+    padding: 16px 36px; border-radius: 50px; font-weight: 700;
+    font-size: 16px; text-decoration: none; letter-spacing: 0.03em;
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .hero-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(196,149,106,0.35);
+  }
+  .hero-cta .arrow {
+    display: inline-block; transition: transform 0.3s;
+  }
+  .hero-cta:hover .arrow { transform: translateX(4px); }
+
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    color: rgba(255,255,255,0.3); font-size: 11px; letter-spacing: 0.15em;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.6; } }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ══════════════════════════════
+     SECTION BASE
+     ══════════════════════════════ */
+  section { padding: 100px 40px; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif; font-size: clamp(28px, 4vw, 40px);
+    color: var(--navy); line-height: 1.2; font-weight: 700; margin-bottom: 20px;
+  }
+  .section-body {
+    font-size: 16px; line-height: 1.75; color: #555; max-width: 640px;
+  }
+
+  /* ══════════════════════════════
+     WHAT IT IS
+     ══════════════════════════════ */
+  .what-it-is { background: var(--white); }
+
+  .experience-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    margin-top: 40px;
+  }
+  .exp-card {
+    background: var(--cream-warm); border-radius: 16px; padding: 32px 28px;
+    position: relative; overflow: hidden; transition: transform 0.3s;
+  }
+  .exp-card:hover { transform: translateY(-4px); }
+  .exp-card .day-badge {
+    display: inline-block; background: var(--navy); color: white;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 14px;
+  }
+  .exp-card h3 {
+    font-family: 'Fraunces', serif; font-size: 20px; color: var(--navy);
+    margin-bottom: 10px; font-weight: 700;
+  }
+  .exp-card p { font-size: 14px; line-height: 1.65; color: #666; }
+  .exp-card.courage-lab {
+    grid-column: 1 / -1; background: var(--navy-deep); color: white;
+    text-align: center; padding: 48px 40px;
+  }
+  .exp-card.courage-lab h3 { color: var(--gold); font-size: 24px; margin-bottom: 12px; }
+  .exp-card.courage-lab p { color: rgba(255,255,255,0.65); max-width: 500px; margin: 0 auto; }
+  .exp-card.courage-lab .mystery {
+    font-family: 'Fraunces', serif; font-size: 15px; font-style: italic;
+    color: var(--gold-pale); margin-top: 16px;
+  }
+
+  /* ══════════════════════════════
+     THIS IS FOR YOU IF...
+     ══════════════════════════════ */
+  .for-you { background: var(--cream); }
+
+  .recognition-list {
+    margin-top: 36px; display: flex; flex-direction: column; gap: 0;
+  }
+  .recognition-item {
+    padding: 24px 32px; border-bottom: 1px solid rgba(196,149,106,0.2);
+    font-size: 17px; line-height: 1.6; color: var(--navy);
+    position: relative; padding-left: 60px; transition: background 0.3s;
+  }
+  .recognition-item:hover { background: rgba(255,255,255,0.5); }
+  .recognition-item::before {
+    content: '→'; position: absolute; left: 24px; top: 24px;
+    color: var(--gold); font-size: 20px; font-weight: 700;
+    transition: transform 0.3s;
+  }
+  .recognition-item:hover::before { transform: translateX(6px); }
+  .recognition-item em { font-style: normal; color: var(--gold); font-weight: 600; }
+
+  /* ══════════════════════════════
+     WHAT YOU'LL WALK AWAY WITH
+     ══════════════════════════════ */
+  .walk-away { background: var(--white); }
+
+  .gains-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-top: 36px;
+  }
+  .gain-card {
+    border-left: 3px solid var(--gold); padding: 20px 24px;
+    background: var(--cream-warm); border-radius: 0 12px 12px 0;
+  }
+  .gain-card .gain-icon {
+    font-size: 24px; margin-bottom: 10px; display: block;
+  }
+  .gain-card h4 {
+    font-family: 'Fraunces', serif; font-size: 16px; color: var(--navy);
+    margin-bottom: 6px; font-weight: 700;
+  }
+  .gain-card p { font-size: 13px; line-height: 1.6; color: #666; }
+
+  /* ══════════════════════════════
+     VOICES (PEER QUOTES)
+     ══════════════════════════════ */
+  .voices { background: var(--navy-deep); color: white; }
+  .voices .section-title { color: white; }
+  .voices .section-body { color: rgba(255,255,255,0.55); }
+
+  .quote-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
+    margin-top: 40px;
+  }
+  .quote-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 28px 24px; position: relative;
+  }
+  .quote-card::before {
+    content: '\201C'; font-family: 'Fraunces', serif; font-size: 60px;
+    color: var(--gold); opacity: 0.3; position: absolute; top: 8px; left: 18px;
+    line-height: 1;
+  }
+  .quote-card p {
+    font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.8);
+    font-style: italic; margin-top: 16px;
+  }
+  .quote-card .attribution {
+    font-size: 11px; color: var(--gold); font-style: normal;
+    margin-top: 16px; font-weight: 600; letter-spacing: 0.05em;
+  }
+
+  .endorsement-note {
+    text-align: center; margin-top: 40px; padding: 24px;
+    border: 1px dashed rgba(255,255,255,0.15); border-radius: 12px;
+    color: rgba(255,255,255,0.3); font-size: 13px; font-style: italic;
+  }
+
+  /* ══════════════════════════════
+     DETAILS STRIP
+     ══════════════════════════════ */
+  .details-strip {
+    background: var(--cream); padding: 60px 40px;
+  }
+  .details-row {
+    max-width: 900px; margin: 0 auto;
+    display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  }
+  .detail-item { text-align: center; flex: 1; min-width: 140px; }
+  .detail-item .detail-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.15em;
+    color: var(--warm-gray); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .detail-item .detail-value {
+    font-family: 'Fraunces', serif; font-size: 18px; color: var(--navy); font-weight: 700;
+  }
+
+  /* ══════════════════════════════
+     FINAL CTA
+     ══════════════════════════════ */
+  .final-cta {
+    background: var(--navy-deep); text-align: center; padding: 100px 40px;
+    position: relative; overflow: hidden;
+  }
+  .final-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(196,149,106,0.12) 0%, transparent 60%);
+  }
+  .final-cta .inner { position: relative; z-index: 2; }
+  .final-cta h2 {
+    font-family: 'Fraunces', serif; font-size: clamp(32px, 5vw, 52px);
+    color: white; font-weight: 800; line-height: 1.15; margin-bottom: 20px;
+  }
+  .final-cta h2 em { color: var(--gold); font-style: italic; font-weight: 600; }
+  .final-cta p {
+    font-size: 16px; color: rgba(255,255,255,0.5); margin-bottom: 36px;
+    max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.7;
+  }
+  .final-cta .big-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: var(--navy-deep);
+    padding: 18px 44px; border-radius: 50px; font-weight: 700;
+    font-size: 18px; text-decoration: none; letter-spacing: 0.03em;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .final-cta .big-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(196,149,106,0.3);
+  }
+
+  /* ══════════════════════════════
+     FOOTER
+     ══════════════════════════════ */
+  footer {
+    background: var(--navy-deep); border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 28px 40px; text-align: center;
+  }
+  footer p {
+    font-size: 12px; color: rgba(255,255,255,0.25);
+  }
+  footer span { color: var(--gold); }
+
+  /* ══════════════════════════════
+     RESPONSIVE
+     ══════════════════════════════ */
+  @media (max-width: 768px) {
+    .experience-grid, .gains-grid, .quote-grid { grid-template-columns: 1fr; }
+    .exp-card.courage-lab { grid-column: 1; }
+    .top-nav .nav-links a:not(.cta-nav) { display: none; }
+    section { padding: 72px 24px; }
+    .details-row { flex-direction: column; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div style="position:fixed;top:60px;right:20px;z-index:200;background:#C4956A;color:#121D35;padding:8px 16px;border-radius:8px;font-family:'Sora',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.05em;">VERSION A</div>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="logo">brave<span>minds</span></div>
+  <div class="nav-links">
+    <a href="#" class="active">For Students</a>
+    <a href="#">For Parents</a>
+    <a href="#">For Schools</a>
+    <a href="#" class="cta-nav">I'M IN →</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════
+     HERO
+     ════════════════════════════ -->
+<section class="hero">
+  <div class="doodle">✦</div>
+  <div class="doodle">◯</div>
+  <div class="doodle">△</div>
+  <div class="doodle">✧</div>
+  <div class="doodle">~</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">5 Days That Change Everything</div>
+    <h1>You don't have to<br>have it all <em>figured out.</em></h1>
+    <p class="hero-sub">You just have to be brave enough to start. BraveMinds is five days of real talk, real challenges, and figuring out who you actually are&mdash;not who everyone else thinks you should be.</p>
+    <a href="#" class="hero-cta">I Want In <span class="arrow">→</span></a>
+  </div>
+  <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<!-- ════════════════════════════
+     WHAT IT IS
+     ════════════════════════════ -->
+<section class="what-it-is">
+  <div class="section-inner">
+    <div class="section-label">What It Actually Is</div>
+    <div class="section-title">No desks. No lectures. No grades.<br>Just five days that actually matter.</div>
+    <div class="section-body">BraveMinds is a five-day experience for rising 7th and 8th graders. You'll work through real challenges with other kids your age, learn things about yourself that most adults haven't figured out yet, and leave with a crew that actually gets you.</div>
+
+    <div class="experience-grid">
+      <div class="exp-card">
+        <span class="day-badge">DAYS 1–2</span>
+        <h3>Figure out your thing</h3>
+        <p>What makes you tick? What shuts you down? You'll discover what drives you, what scares you, and why that actually matters. No judgment, no wrong answers.</p>
+      </div>
+      <div class="exp-card">
+        <span class="day-badge">DAY 2–3</span>
+        <h3>Learn to lead with people, not over them</h3>
+        <p>Real leadership isn't being the loudest voice. It's listening, showing up, and knowing when to push and when to back off. You'll practice all of it.</p>
+      </div>
+      <div class="exp-card courage-lab">
+        <span class="day-badge" style="background: var(--gold); color: var(--navy-deep);">DAY 4</span>
+        <h3>The Courage Lab</h3>
+        <p>We can't tell you what happens here. But we can tell you: you'll surprise yourself. Everything you've learned gets tested. Everything changes.</p>
+        <div class="mystery">The only rule is: be brave enough to try.</div>
+      </div>
+      <div class="exp-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, var(--cream) 0%, var(--cream-warm) 100%); text-align: center;">
+        <span class="day-badge">DAY 5</span>
+        <h3>Find your voice. Use it.</h3>
+        <p style="max-width: 500px; margin: 0 auto;">You'll put words to everything you've experienced. What you've learned, who you're becoming, and what you want to do next. Then you'll say it out loud.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     THIS IS FOR YOU IF...
+     ════════════════════════════ -->
+<section class="for-you">
+  <div class="section-inner">
+    <div class="section-label">Real Talk</div>
+    <div class="section-title">This is for you if...</div>
+
+    <div class="recognition-list">
+      <div class="recognition-item">You've ever felt like you have something to say but <em>don't know how to say it</em></div>
+      <div class="recognition-item">You're the person your friends come to for advice, but <em>you don't always know what to do with your own stuff</em></div>
+      <div class="recognition-item">You've been told you're a leader but <em>nobody's actually shown you what that means</em></div>
+      <div class="recognition-item">You're tired of adults talking <em>at</em> you instead of <em>with</em> you</div>
+      <div class="recognition-item">You want to do something that <em>actually matters</em>&mdash;not just check a box</div>
+      <div class="recognition-item">You've ever looked around and thought: <em>"Is anyone else feeling this way, or is it just me?"</em></div>
+      <div class="recognition-item">You're not sure if you're "a leader" but you know <em>you care about people and want to make things better</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     WHAT YOU WALK AWAY WITH
+     ════════════════════════════ -->
+<section class="walk-away">
+  <div class="section-inner">
+    <div class="section-label">What You'll Walk Away With</div>
+    <div class="section-title">Stuff you'll actually use.<br>Not just in school. In life.</div>
+
+    <div class="gains-grid">
+      <div class="gain-card">
+        <span class="gain-icon">🪞</span>
+        <h4>Know yourself for real</h4>
+        <p>Understand why you react the way you do, what you're actually good at, and how to make decisions that feel right&mdash;not just safe.</p>
+      </div>
+      <div class="gain-card">
+        <span class="gain-icon">🤝</span>
+        <h4>Handle conflict without losing your people</h4>
+        <p>Learn how to disagree, set boundaries, and have hard conversations without it turning into a whole thing.</p>
+      </div>
+      <div class="gain-card">
+        <span class="gain-icon">🔥</span>
+        <h4>Confidence that's quiet, not loud</h4>
+        <p>Not the kind where you pretend everything's fine. The kind where you actually trust yourself and other people notice.</p>
+      </div>
+      <div class="gain-card">
+        <span class="gain-icon">🫂</span>
+        <h4>Your people</h4>
+        <p>Five days with other kids who are figuring it out just like you. You'll leave with people who actually get it.</p>
+      </div>
+      <div class="gain-card">
+        <span class="gain-icon">🗣️</span>
+        <h4>Words for things you couldn't name before</h4>
+        <p>A shared language for talking about emotions, strengths, and what matters to you&mdash;without it being weird.</p>
+      </div>
+      <div class="gain-card">
+        <span class="gain-icon">🧭</span>
+        <h4>A compass, not a script</h4>
+        <p>We're not going to tell you who to be. You'll build your own way of leading&mdash;one that's actually yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     VOICES
+     ════════════════════════════ -->
+<section class="voices">
+  <div class="section-inner">
+    <div class="section-label" style="color: var(--gold-pale);">From People Like You</div>
+    <div class="section-title">Don't take our word for it.</div>
+    <div class="section-body">Here's what actual BraveMinds students have to say.</div>
+
+    <div class="quote-grid">
+      <div class="quote-card">
+        <p>"I walked in not knowing anyone and left with people I actually trust."</p>
+        <div class="attribution">&mdash; BRAVEMINDS PARTICIPANT</div>
+      </div>
+      <div class="quote-card">
+        <p>"I thought leadership was about being in charge. It's actually about listening."</p>
+        <div class="attribution">&mdash; BRAVEMINDS PARTICIPANT</div>
+      </div>
+      <div class="quote-card">
+        <p>"The Courage Lab was the scariest and best thing I've ever done."</p>
+        <div class="attribution">&mdash; BRAVEMINDS PARTICIPANT</div>
+      </div>
+    </div>
+
+    <div class="endorsement-note">
+      Student testimonials and endorsements — additional quotes will be added here as they become available.
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     DETAILS
+     ════════════════════════════ -->
+<section class="details-strip">
+  <div class="details-row">
+    <div class="detail-item">
+      <div class="detail-label">Who</div>
+      <div class="detail-value">Rising 7th & 8th Graders</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">How Long</div>
+      <div class="detail-value">5 Days</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Where</div>
+      <div class="detail-value">Amsterdam & Lehigh Valley</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Cost</div>
+      <div class="detail-value">Little or None</div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Experience Needed</div>
+      <div class="detail-value">Zero. Just You.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     FINAL CTA
+     ════════════════════════════ -->
+<section class="final-cta">
+  <div class="inner">
+    <h2>Ready to<br><em>find your brave?</em></h2>
+    <p>No experience required. No application essay. Just show up ready to try something different.</p>
+    <a href="#" class="big-cta">I'm In <span>→</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><span>brave</span><span style="color: var(--gold);">minds</span> &ensp;&bull;&ensp; by idealis. &ensp;&bull;&ensp; Human First. Lead From Within.</p>
+</footer>
+
+</body>
+</html>
